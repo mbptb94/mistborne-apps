@@ -36,9 +36,31 @@ jobs:
       - name: Poids des images
         run: bash scripts/check-assets.sh site 400
 
+  lighthouse:
+    name: Lighthouse (accessibilité, SEO, performance)
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Audit Lighthouse
+        run: npx --yes @lhci/cli@0 autorun
+
+      - name: Rapports Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports-lighthouse
+          path: .lighthouseci/rapports
+          if-no-files-found: ignore
+
   deploy:
     name: Déploiement GitHub Pages
-    needs: check
+    needs: [check, lighthouse]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

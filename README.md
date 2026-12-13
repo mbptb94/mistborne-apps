@@ -77,8 +77,9 @@ bash scripts/check-assets.sh site 400
 Le workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) :
 
 1. **Vérifications** (chaque push et pull request) : validation HTML, CSS, liens et ancres locales, budget de poids des images.
-2. **Déploiement** (branche `main` uniquement, après vérifications) : publication de `site/` sur GitHub Pages.
-3. **Test de fumée** : le site publié doit répondre HTTP 200 et contenir « Mistborne Apps ».
+2. **Lighthouse** : audit de l’accueil et des pages d’app. Échec si accessibilité < 95, SEO < 90 ou bonnes pratiques < 90 ; alerte si performance < 85. Les rapports sont téléchargeables dans les artefacts du run ([`lighthouserc.json`](lighthouserc.json)).
+3. **Déploiement** (branche `main` uniquement, après vérifications) : publication de `site/` sur GitHub Pages.
+4. **Test de fumée** : le site publié doit répondre HTTP 200 et contenir « Mistborne Apps ».
 
 Dependabot tient les actions GitHub à jour chaque mois.
 
