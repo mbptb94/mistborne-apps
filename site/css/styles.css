@@ -959,3 +959,74 @@ body[data-app="vitre"]   { --accent: #b9c4d6; }
 .contact__mail a { color: var(--moon-dim); text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
 .contact__mail a:hover { color: var(--moon); }
 .facts a { overflow-wrap: anywhere; }
+
+/* ---------- À propos ---------- */
+.about {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 7rem 1.5rem 4rem;
+  border-top: 1px solid var(--line);
+}
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+@media (max-width: 860px) { .about__grid { grid-template-columns: 1fr; } }
+
+.about__card {
+  position: sticky;
+  top: 6rem;
+  padding: 2.4rem 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(236,235,230,.07), transparent 70%),
+    linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.008));
+  text-align: center;
+}
+@media (max-width: 860px) { .about__card { position: static; } }
+.about__emblem {
+  width: 150px; height: 150px;
+  margin: 0 auto 2rem;
+  border-radius: 50%;
+  box-shadow: 0 0 60px rgba(236,235,230,.12);
+}
+.about__facts { margin: 0; display: grid; gap: 1.1rem; text-align: left; }
+.about__facts > div { padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.about__facts dt {
+  font-size: .7rem;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--mist-soft);
+}
+.about__facts dd { margin: .25rem 0 0; color: var(--moon); font-family: var(--serif); font-size: 1.12rem; }
+.about__facts dd span { font-family: var(--sans); font-size: .85rem; color: var(--mist); }
+
+.about__quote {
+  margin: 0 0 2rem;
+  padding-left: 1.4rem;
+  border-left: 1px solid var(--line-strong);
+}
+.about__quote p {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.3;
+  color: var(--moon);
+}
+.about__text > p { margin: 0 0 1.2rem; color: var(--moon-dim); }
+.about__text strong { color: var(--moon); font-weight: 600; }
+.about__subtitle {
+  margin: 2.4rem 0 1rem;
+  font-size: .74rem;
+  font-family: var(--sans);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--mist);
+}
+.tags--large li { font-size: .85rem; padding: .4rem .9rem; }
+.about .app__actions { margin-top: .4rem; }
+.contact .hero__cta { flex-wrap: wrap; }
