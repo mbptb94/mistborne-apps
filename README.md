@@ -4,13 +4,18 @@ Site vitrine de **Mistborne Apps**, studio indépendant d’applications natives
 
 **En ligne :** https://mbptb94.github.io/mistborne-apps/
 
-| App | Plateformes | Stack |
+| App | Plateformes | Page de présentation |
 | --- | --- | --- |
-| Mixtape | iPhone | SwiftUI, MusicKit, WidgetKit, Spotify Web API |
-| Stride | iPhone, iPad, Apple Watch | SwiftUI, HealthKit, Core Bluetooth (FTMS), WatchConnectivity |
-| The Last Lantern | iPhone | SpriteKit, AVAudioEngine |
-| Écho | iPhone | SwiftUI, SwiftData, StoreKit 2, WidgetKit |
-| Vitre | Mac | SwiftUI, AVFoundation, CoreMediaIO |
+| Mixtape | iPhone, iPad | [site dédié](https://mbptb94.github.io/mixtape/) (dépôt `mixtape`) |
+| Stride | iPhone, iPad, Apple Watch | [site dédié](https://mbptb94.github.io/Stride-Landing-Page/) (dépôt `Stride-Landing-Page`) |
+| The Last Lantern | iPhone | [`/the-last-lantern/`](https://mbptb94.github.io/mistborne-apps/the-last-lantern/) |
+| Écho | iPhone | [`/echo/`](https://mbptb94.github.io/mistborne-apps/echo/) |
+| Vitre | Mac | [`/vitre/`](https://mbptb94.github.io/mistborne-apps/vitre/) |
+
+L’accueil sert de point d’entrée : chaque app a un bouton « Découvrir … » vers sa page.
+Les apps qui n’avaient pas encore de page en ont une ici, dans le design Mistborne ; Mixtape
+et Stride gardent leur site existant pour ne pas maintenir deux versions du même contenu.
+Chaque page d’app peut servir d’URL marketing et d’assistance dans App Store Connect.
 
 ## Principes techniques
 
@@ -24,7 +29,10 @@ Site vitrine de **Mistborne Apps**, studio indépendant d’applications natives
 
 ```text
 site/                  Tout ce qui est publié
-  index.html           Page unique
+  index.html           Accueil : présentation du studio et des apps
+  the-last-lantern/    Page dédiée de The Last Lantern
+  echo/                Page dédiée d’Écho
+  vitre/               Page dédiée de Vitre
   404.html             Page « Perdu dans la brume »
   css/styles.css       Thème nuit, lune et brume
   js/init.js           Active les animations si JS est disponible
@@ -60,7 +68,9 @@ bash scripts/check-assets.sh site 400
    scripts/optimize-images.sh shot chemin/capture.png site/assets/apps/mon-app-shot.jpg
    ```
 2. Dupliquer un bloc `<article class="app">` dans `site/index.html` et lui donner un `data-app`.
-3. Déclarer sa couleur d’accent dans `site/css/styles.css` (`.app[data-app="…"] { --accent: … }`).
+3. Déclarer sa couleur d’accent dans `site/css/styles.css` (`.app[data-app="…"]` et `body[data-app="…"]`).
+4. Copier un dossier de page d’app (par exemple `site/echo/`), adapter les textes, puis l’ajouter à `sitemap.xml`
+   et à la liste « Les autres apps » des autres pages.
 
 ## Intégration et déploiement
 

@@ -730,3 +730,222 @@ h1, h2, h3 {
   }
   .js .reveal { opacity: 1; transform: none; filter: none; }
 }
+
+/* =========================================================
+   Pages d'application (/echo/, /vitre/, /the-last-lantern/)
+   ========================================================= */
+body[data-app="lantern"] { --accent: #e2a64f; }
+body[data-app="echo"]    { --accent: #3a8dff; }
+body[data-app="vitre"]   { --accent: #b9c4d6; }
+
+.nav__back {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  text-decoration: none;
+  font-size: .8rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--mist);
+  transition: color .25s;
+}
+.nav__back:hover { color: var(--moon); }
+
+.app-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 9rem 1.5rem 5rem;
+  text-align: center;
+}
+.app-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%; top: 2rem;
+  width: min(820px, 150vw);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 62%);
+  filter: blur(10px);
+}
+.app-hero__icon {
+  width: 128px; height: 128px;
+  margin: 0 auto 2rem;
+  border-radius: 29px;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.08),
+              0 0 80px -10px color-mix(in srgb, var(--accent) 45%, transparent);
+  animation: rise 1.4s var(--ease) both;
+}
+.app-hero__icon.app__icon--glyph svg { width: 76px; height: 76px; }
+.app-hero h1 {
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  animation: rise 1.4s .1s var(--ease) both;
+}
+.app-hero__kind {
+  margin: .8rem 0 1.6rem;
+  font-size: .78rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  animation: rise 1.4s .2s var(--ease) both;
+}
+.app-hero__tagline {
+  max-width: 38rem;
+  margin: 0 auto 2.2rem;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  line-height: 1.45;
+  color: var(--moon);
+  animation: rise 1.4s .3s var(--ease) both;
+}
+.app-hero .hero__cta { animation-delay: .4s; }
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .55rem 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--moon-dim);
+}
+.status::before {
+  content: "";
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* galerie défilante */
+.gallery {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 6rem;
+}
+.gallery__track {
+  display: flex;
+  gap: 2rem;
+  justify-content: safe center;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 1.5rem .5rem 2rem;
+  margin: 0;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.gallery__track > li { flex: none; scroll-snap-align: center; }
+.gallery__track .phone { width: min(250px, 66vw); transform: none; }
+.gallery__track .phone--landscape { width: min(560px, 84vw); border-radius: 40px; }
+.gallery__track .phone--landscape img { border-radius: 32px; }
+.gallery__track figcaption {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--mist);
+}
+
+.features {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 6rem;
+}
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin: 0; padding: 0;
+  list-style: none;
+}
+@media (max-width: 900px) { .features__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .features__grid { grid-template-columns: 1fr; } }
+.features__grid li {
+  padding: 1.8rem 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.008));
+}
+.features__grid li::before {
+  content: "";
+  display: block;
+  width: 10px; height: 10px;
+  margin-bottom: 1.2rem;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.features__grid h3 { font-size: 1.35rem; margin-bottom: .5rem; }
+.features__grid p { margin: 0; color: var(--mist); font-size: .97rem; }
+
+.facts {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem 7rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+@media (max-width: 700px) { .facts { grid-template-columns: 1fr; } }
+.facts > div {
+  padding: 2rem 1.8rem;
+  border-top: 1px solid var(--accent);
+  background: rgba(255,255,255,.02);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.facts h2 { font-size: 1.6rem; margin-bottom: 1rem; }
+.facts p, .facts li { color: var(--moon-dim); font-size: .97rem; }
+.facts ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .4rem; }
+.facts p { margin: 0 0 .8rem; }
+.facts a { color: var(--moon); }
+
+.others {
+  border-top: 1px solid var(--line);
+  padding: 5rem 1.5rem 6rem;
+  text-align: center;
+}
+.others h2 { font-size: 1.8rem; margin-bottom: 2.2rem; }
+.others ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.6rem;
+  margin: 0; padding: 0;
+  list-style: none;
+}
+.others a {
+  display: grid;
+  justify-items: center;
+  gap: .7rem;
+  width: 120px;
+  text-decoration: none;
+  font-size: .9rem;
+  color: var(--moon-dim);
+  transition: transform .35s var(--ease), color .25s;
+}
+.others a:hover { transform: translateY(-4px); color: var(--moon); }
+.others img, .others .app__icon--glyph {
+  width: 72px; height: 72px;
+  border-radius: 17px;
+  box-shadow: 0 10px 24px -10px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08);
+}
+.others .app__icon--glyph svg { width: 42px; height: 42px; }
+
+/* bouton « Découvrir » sur l'accueil */
+.app__actions { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; }
+.btn--accent {
+  color: var(--ink-900);
+  background: var(--moon);
+  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+.btn--accent:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 34px -4px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.btn__ext { font-size: .9em; opacity: .7; }
+.artwork--wide { width: min(560px, 90vw); border-radius: 22px; }
