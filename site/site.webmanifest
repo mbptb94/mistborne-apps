@@ -1,0 +1,11 @@
+{
+  "name": "Mistborne Apps",
+  "short_name": "Mistborne",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0a0d14",
+  "theme_color": "#0a0d14",
+  "icons": [
+    { "src": "assets/brand/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

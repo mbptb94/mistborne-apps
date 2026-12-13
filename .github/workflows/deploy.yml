@@ -1,0 +1,68 @@
+name: CI & déploiement
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Vérifications
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validation HTML
+        run: npx --yes html-validate@9 "site/**/*.html"
+
+      - name: Validation CSS
+        run: npx --yes stylelint@16 --config .stylelintrc.json "site/**/*.css"
+
+      - name: Liens et ressources locales
+        run: bash scripts/check-links.sh site
+
+      - name: Poids des images
+        run: bash scripts/check-assets.sh site 400
+
+  deploy:
+    name: Déploiement GitHub Pages
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Test de fumée
+        run: |
+          url="${{ steps.deployment.outputs.page_url }}"
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$url") && [ "$code" = 200 ] && break
+            echo "Tentative $i : HTTP $code, nouvel essai dans 10 s"; sleep 10
+          done
+          [ "$code" = 200 ] || { echo "::error::Le site répond HTTP $code"; exit 1; }
+          curl -s "$url" | grep -q "Mistborne Apps" || { echo "::error::Contenu inattendu"; exit 1; }
+          echo "Site en ligne : $url"

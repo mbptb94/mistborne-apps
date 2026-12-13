@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mbptb94.github.io/mistborne-apps/sitemap.xml
