@@ -157,7 +157,7 @@
 
 <section class="post app" id="echo">
   <div class="halo"></div>
-  <p class="eyebrow">Chapitre IV</p>
+  <p class="eyebrow" data-chapitre-iii>Chapitre IV</p>
   <h1>Écho</h1>
   <p class="tag">Ton humeur du jour,<br>transformée en carte.</p>
   <figure class="phone"><img src="../../site/assets/apps/echo-shot-2.jpg" alt=""></figure>
@@ -183,6 +183,9 @@
 <script>
   const id = new URLSearchParams(location.search).get("p") || "intro";
   document.getElementById(id).classList.add("on");
+  if (new URLSearchParams(location.search).get("serie") === "3") {
+    document.querySelectorAll("[data-chapitre-iii]").forEach((el) => { el.textContent = "Chapitre III"; });
+  }
 </script>
 </body>
 </html>
